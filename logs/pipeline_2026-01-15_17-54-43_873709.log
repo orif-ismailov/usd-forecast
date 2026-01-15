@@ -1,0 +1,41 @@
+2026-01-15 17:54:43.876 | INFO     | __main__:run_full_pipeline:165 - ============================================================
+2026-01-15 17:54:43.876 | INFO     | __main__:run_full_pipeline:166 - ЗАПУСК ПОЛНОГО ПАЙПЛАЙНА
+2026-01-15 17:54:43.876 | INFO     | __main__:run_full_pipeline:167 - ============================================================
+2026-01-15 17:54:43.876 | INFO     | __main__:collect_data:52 - ==================================================
+2026-01-15 17:54:43.876 | INFO     | __main__:collect_data:53 - ЭТАП 1: Сбор данных
+2026-01-15 17:54:43.876 | INFO     | __main__:collect_data:54 - ==================================================
+2026-01-15 17:55:15.983 | ERROR    | __main__:main:229 - Ошибка: f-string: unmatched '[' (history.py, line 1207)
+Traceback (most recent call last):
+
+  File "/Users/kholmumin/WebstormProjects/forecast-usd/usd_uzs_forecast/run_pipeline.py", line 234, in <module>
+    main()
+    └ <function main at 0x1084f8ae0>
+
+> File "/Users/kholmumin/WebstormProjects/forecast-usd/usd_uzs_forecast/run_pipeline.py", line 218, in main
+    run_full_pipeline()
+    └ <function run_full_pipeline at 0x1084f8a40>
+
+  File "/Users/kholmumin/WebstormProjects/forecast-usd/usd_uzs_forecast/run_pipeline.py", line 170, in run_full_pipeline
+    df_raw = collect_data()
+             └ <function collect_data at 0x102e56fc0>
+
+  File "/Users/kholmumin/WebstormProjects/forecast-usd/usd_uzs_forecast/run_pipeline.py", line 56, in collect_data
+    from src.data_collection import collect_all_data
+
+  File "/Users/kholmumin/WebstormProjects/forecast-usd/usd_uzs_forecast/src/data_collection/__init__.py", line 5, in <module>
+    from .yahoo_fetcher import fetch_global_data, fetch_single_ticker
+
+  File "/Users/kholmumin/WebstormProjects/forecast-usd/usd_uzs_forecast/src/data_collection/yahoo_fetcher.py", line 4, in <module>
+    import yfinance as yf
+
+  File "/Users/kholmumin/WebstormProjects/forecast-usd/.venv/lib/python3.11/site-packages/yfinance/__init__.py", line 23, in <module>
+    from .ticker import Ticker
+  File "/Users/kholmumin/WebstormProjects/forecast-usd/.venv/lib/python3.11/site-packages/yfinance/ticker.py", line 28, in <module>
+    from .base import TickerBase
+  File "/Users/kholmumin/WebstormProjects/forecast-usd/.venv/lib/python3.11/site-packages/yfinance/base.py", line 40, in <module>
+    from .scrapers.history import PriceHistory
+  File "/Users/kholmumin/WebstormProjects/forecast-usd/.venv/lib/python3.11/site-packages/yfinance/scrapers/history.py", line 1207
+    logger.debug(f'price-repair-split: Splits: {str(df['Stock Splits'][split_f].to_dict())}')
+                                                        ^^^^^
+
+SyntaxError: f-string: unmatched '['

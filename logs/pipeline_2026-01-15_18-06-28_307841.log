@@ -1,0 +1,137 @@
+2026-01-15 18:06:28.310 | INFO     | __main__:run_full_pipeline:165 - ============================================================
+2026-01-15 18:06:28.310 | INFO     | __main__:run_full_pipeline:166 - ЗАПУСК ПОЛНОГО ПАЙПЛАЙНА
+2026-01-15 18:06:28.310 | INFO     | __main__:run_full_pipeline:167 - ============================================================
+2026-01-15 18:06:28.310 | INFO     | __main__:collect_data:52 - ==================================================
+2026-01-15 18:06:28.310 | INFO     | __main__:collect_data:53 - ЭТАП 1: Сбор данных
+2026-01-15 18:06:28.310 | INFO     | __main__:collect_data:54 - ==================================================
+2026-01-15 18:06:28.743 | INFO     | __main__:collect_data:58 - Период: 2020-01-01 - 2026-01-15
+2026-01-15 18:06:28.743 | INFO     | src.data_collection.data_collector:collect_all_data:40 - Collecting data from 2020-01-01 to 2026-01-15
+2026-01-15 18:06:28.743 | INFO     | src.data_collection.data_collector:collect_all_data:43 - Fetching USD/UZS rates...
+2026-01-15 18:06:28.743 | INFO     | src.data_collection.cbu_fetcher:fetch_usd_uzs_history:52 - Fetching USD/UZS rates from 2020-01-01 to 2026-01-15 (2207 days)
+2026-01-15 18:37:11.980 | INFO     | src.data_collection.cbu_fetcher:fetch_usd_uzs_history:84 - Fetched 2207 USD/UZS rates
+2026-01-15 18:37:11.981 | INFO     | src.data_collection.data_collector:collect_all_data:47 - Fetching global data...
+2026-01-15 18:37:15.599 | INFO     | src.data_collection.yahoo_fetcher:fetch_single_ticker:36 - Fetched 1519 rows for dxy
+2026-01-15 18:37:17.312 | INFO     | src.data_collection.yahoo_fetcher:fetch_single_ticker:36 - Fetched 1519 rows for gold
+2026-01-15 18:37:18.792 | INFO     | src.data_collection.yahoo_fetcher:fetch_single_ticker:36 - Fetched 1520 rows for oil_brent
+2026-01-15 18:37:20.127 | INFO     | src.data_collection.yahoo_fetcher:fetch_single_ticker:36 - Fetched 1517 rows for vix
+2026-01-15 18:37:20.132 | INFO     | src.data_collection.yahoo_fetcher:fetch_global_data:76 - Fetched global data: 1521 rows, columns: ['dxy', 'gold', 'oil_brent', 'vix']
+2026-01-15 18:37:20.132 | INFO     | src.data_collection.data_collector:collect_all_data:51 - Fetching Fed rate...
+2026-01-15 18:37:20.132 | WARNING  | src.data_collection.fred_fetcher:get_fred_client:37 - FRED_API_KEY not set. Set it in environment variables.
+2026-01-15 18:37:20.132 | INFO     | src.data_collection.fred_fetcher:fetch_fed_rate:122 - Using fallback Fed rate data
+2026-01-15 18:37:20.142 | INFO     | src.data_collection.fred_fetcher:fetch_fed_rate_fallback:107 - Created Fed rate fallback data: 2207 rows
+2026-01-15 18:37:20.142 | INFO     | src.data_collection.data_collector:collect_all_data:55 - Fetching UZB rate...
+2026-01-15 18:37:20.147 | INFO     | src.data_collection.fred_fetcher:fetch_uzbek_rate_fallback:159 - Created UZB rate fallback data: 2207 rows
+2026-01-15 18:37:20.147 | INFO     | src.data_collection.data_collector:collect_all_data:59 - Merging all data...
+2026-01-15 18:37:20.150 | INFO     | src.data_collection.data_collector:collect_all_data:81 - Merged data shape: (2207, 7)
+2026-01-15 18:37:20.150 | INFO     | src.data_collection.data_collector:collect_all_data:82 - Columns: ['usd_uzs', 'dxy', 'gold', 'oil_brent', 'vix', 'fed_rate', 'uzb_rate']
+2026-01-15 18:37:20.151 | INFO     | src.data_collection.data_collector:collect_all_data:83 - Missing values:
+usd_uzs        0
+dxy          688
+gold         688
+oil_brent    687
+vix          690
+fed_rate       0
+uzb_rate       0
+dtype: int64
+2026-01-15 18:37:20.155 | INFO     | src.data_collection.data_collector:save_raw_data:106 - Saved: /Users/kholmumin/WebstormProjects/forecast-usd/usd_uzs_forecast/data/raw/usd_uzs.csv
+2026-01-15 18:37:20.160 | INFO     | src.data_collection.data_collector:save_raw_data:111 - Saved: /Users/kholmumin/WebstormProjects/forecast-usd/usd_uzs_forecast/data/raw/global_data.csv
+2026-01-15 18:37:20.162 | INFO     | src.data_collection.data_collector:save_raw_data:116 - Saved: /Users/kholmumin/WebstormProjects/forecast-usd/usd_uzs_forecast/data/raw/fed_rate.csv
+2026-01-15 18:37:20.164 | INFO     | src.data_collection.data_collector:save_raw_data:121 - Saved: /Users/kholmumin/WebstormProjects/forecast-usd/usd_uzs_forecast/data/raw/uzb_rate.csv
+2026-01-15 18:37:20.171 | INFO     | src.data_collection.data_collector:save_raw_data:126 - Saved merged data: /Users/kholmumin/WebstormProjects/forecast-usd/usd_uzs_forecast/data/raw/all_data_raw.csv
+2026-01-15 18:37:20.171 | INFO     | __main__:collect_data:66 - Собрано 2207 записей
+2026-01-15 18:37:20.171 | INFO     | __main__:collect_data:67 - Колонки: ['usd_uzs', 'dxy', 'gold', 'oil_brent', 'vix', 'fed_rate', 'uzb_rate']
+2026-01-15 18:37:20.171 | INFO     | __main__:process_data:74 - ==================================================
+2026-01-15 18:37:20.171 | INFO     | __main__:process_data:75 - ЭТАП 2: Обработка данных
+2026-01-15 18:37:20.171 | INFO     | __main__:process_data:76 - ==================================================
+2026-01-15 18:37:20.176 | INFO     | __main__:process_data:86 - Очистка данных...
+2026-01-15 18:37:20.176 | INFO     | src.data_processing.cleaner:clean_data:189 - Starting data cleaning. Shape: (2207, 7)
+2026-01-15 18:37:20.176 | INFO     | src.data_processing.cleaner:align_to_calendar_days:175 - Aligned to 2207 calendar days
+2026-01-15 18:37:20.178 | DEBUG    | src.data_processing.cleaner:fill_missing_values:112 - Filled 1 missing values in dxy
+2026-01-15 18:37:20.178 | DEBUG    | src.data_processing.cleaner:fill_missing_values:112 - Filled 1 missing values in gold
+2026-01-15 18:37:20.178 | DEBUG    | src.data_processing.cleaner:fill_missing_values:112 - Filled 1 missing values in oil_brent
+2026-01-15 18:37:20.179 | DEBUG    | src.data_processing.cleaner:fill_missing_values:112 - Filled 1 missing values in vix
+2026-01-15 18:37:20.179 | INFO     | src.data_processing.cleaner:clean_data:214 - Cleaning complete. Final shape: (2207, 7)
+2026-01-15 18:37:20.180 | INFO     | src.data_processing.cleaner:clean_data:215 - Missing values after cleaning:
+usd_uzs      0
+dxy          0
+gold         0
+oil_brent    0
+vix          0
+fed_rate     0
+uzb_rate     0
+dtype: int64
+2026-01-15 18:37:20.180 | INFO     | __main__:process_data:90 - Создание фичей...
+2026-01-15 18:37:20.180 | INFO     | src.data_processing.feature_engineer:create_all_features:236 - Creating features. Input shape: (2207, 7)
+2026-01-15 18:37:20.184 | INFO     | src.data_processing.feature_engineer:create_price_features:58 - Created 9 price features for usd_uzs
+2026-01-15 18:37:20.185 | INFO     | src.data_processing.feature_engineer:create_global_features:93 - Created global features
+2026-01-15 18:37:20.186 | INFO     | src.data_processing.feature_engineer:create_temporal_features:138 - Created temporal features
+2026-01-15 18:37:20.187 | INFO     | src.data_processing.feature_engineer:create_target:214 - Target target_1d distribution: {'flat': 2068, 'down': 70, 'up': 68}
+2026-01-15 18:37:20.188 | INFO     | src.data_processing.feature_engineer:create_target:214 - Target target_7d distribution: {'flat': 1444, 'up': 452, 'down': 304}
+2026-01-15 18:37:20.189 | INFO     | src.data_processing.feature_engineer:create_target:214 - Target target_30d distribution: {'up': 1171, 'flat': 621, 'down': 385}
+2026-01-15 18:37:20.189 | INFO     | src.data_processing.feature_engineer:create_all_features:254 - Feature engineering complete. Output shape: (2207, 40)
+2026-01-15 18:37:20.189 | INFO     | src.data_processing.feature_engineer:create_all_features:255 - Columns: ['usd_uzs', 'dxy', 'gold', 'oil_brent', 'vix', 'fed_rate', 'uzb_rate', 'usd_uzs_pct_1d', 'usd_uzs_pct_7d', 'usd_uzs_pct_30d', 'usd_uzs_ma_7', 'usd_uzs_ma_30', 'usd_uzs_ma7_ratio', 'usd_uzs_ma30_ratio', 'usd_uzs_volatility', 'usd_uzs_momentum_7', 'usd_uzs_momentum_30', 'usd_uzs_rsi', 'dxy_pct_7d', 'dxy_pct_30d', 'gold_pct_7d', 'gold_pct_30d', 'oil_pct_7d', 'oil_pct_30d', 'vix_level', 'vix_ma_7', 'vix_high', 'rate_spread', 'day_of_week', 'day_of_month', 'month', 'quarter', 'is_month_end', 'is_month_start', 'is_quarter_end', 'is_monday', 'is_friday', 'target_1d', 'target_7d', 'target_30d']
+2026-01-15 18:37:20.216 | INFO     | __main__:process_data:97 - Сохранено в /Users/kholmumin/WebstormProjects/forecast-usd/usd_uzs_forecast/data/processed/features.csv
+2026-01-15 18:37:20.216 | INFO     | __main__:process_data:99 - Итого: 2207 записей, 40 колонок
+2026-01-15 18:37:20.216 | INFO     | __main__:train_models:106 - ==================================================
+2026-01-15 18:37:20.216 | INFO     | __main__:train_models:107 - ЭТАП 3: Обучение моделей
+2026-01-15 18:37:20.216 | INFO     | __main__:train_models:108 - ==================================================
+2026-01-15 18:37:22.607 | ERROR    | __main__:main:229 - Ошибка: dlopen(/Users/kholmumin/WebstormProjects/forecast-usd/.venv/lib/python3.11/site-packages/lightgbm/lib/lib_lightgbm.dylib, 0x0006): Library not loaded: @rpath/libomp.dylib
+  Referenced from: <D44045CD-B874-3A27-9A61-F131D99AACE4> /Users/kholmumin/WebstormProjects/forecast-usd/.venv/lib/python3.11/site-packages/lightgbm/lib/lib_lightgbm.dylib
+  Reason: tried: '/opt/homebrew/opt/libomp/lib/libomp.dylib' (no such file), '/System/Volumes/Preboot/Cryptexes/OS/opt/homebrew/opt/libomp/lib/libomp.dylib' (no such file), '/opt/local/lib/libomp/libomp.dylib' (no such file), '/System/Volumes/Preboot/Cryptexes/OS/opt/local/lib/libomp/libomp.dylib' (no such file), '/opt/homebrew/opt/libomp/lib/libomp.dylib' (no such file), '/System/Volumes/Preboot/Cryptexes/OS/opt/homebrew/opt/libomp/lib/libomp.dylib' (no such file), '/opt/local/lib/libomp/libomp.dylib' (no such file), '/System/Volumes/Preboot/Cryptexes/OS/opt/local/lib/libomp/libomp.dylib' (no such file), '/Users/kholmumin/.pyenv/versions/3.11.7/lib/libomp.dylib' (no such file), '/System/Volumes/Preboot/Cryptexes/OS/Users/kholmumin/.pyenv/versions/3.11.7/lib/libomp.dylib' (no such file), '/Users/kholmumin/.pyenv/versions/3.11.7/lib/libomp.dylib' (no such file), '/System/Volumes/Preboot/Cryptexes/OS/Users/kholmumin/.pyenv/versions/3.11.7/lib/libomp.dylib' (no such file)
+Traceback (most recent call last):
+
+  File "/Users/kholmumin/WebstormProjects/forecast-usd/usd_uzs_forecast/run_pipeline.py", line 234, in <module>
+    main()
+    └ <function main at 0x1088fcae0>
+
+> File "/Users/kholmumin/WebstormProjects/forecast-usd/usd_uzs_forecast/run_pipeline.py", line 218, in main
+    run_full_pipeline()
+    └ <function run_full_pipeline at 0x1088fca40>
+
+  File "/Users/kholmumin/WebstormProjects/forecast-usd/usd_uzs_forecast/run_pipeline.py", line 176, in run_full_pipeline
+    results = train_models(df_features)
+              │            └              usd_uzs        dxy         gold  oil_brent    vix  fed_rate  uzb_rate  ...  is_month_start  is_quarter_end  is_m...
+              └ <function train_models at 0x1088fc9a0>
+
+  File "/Users/kholmumin/WebstormProjects/forecast-usd/usd_uzs_forecast/run_pipeline.py", line 111, in train_models
+    from src.training.trainer import ModelTrainer
+
+  File "/Users/kholmumin/WebstormProjects/forecast-usd/usd_uzs_forecast/src/training/__init__.py", line 4, in <module>
+    from .trainer import (
+
+  File "/Users/kholmumin/WebstormProjects/forecast-usd/usd_uzs_forecast/src/training/trainer.py", line 15, in <module>
+    from src.models.lgbm_model import LGBMDirectionPredictor, train_lgbm_model
+
+  File "/Users/kholmumin/WebstormProjects/forecast-usd/usd_uzs_forecast/src/models/__init__.py", line 11, in <module>
+    from .lgbm_model import LGBMDirectionPredictor, train_lgbm_model
+
+  File "/Users/kholmumin/WebstormProjects/forecast-usd/usd_uzs_forecast/src/models/lgbm_model.py", line 4, in <module>
+    import lightgbm as lgb
+
+  File "/Users/kholmumin/WebstormProjects/forecast-usd/.venv/lib/python3.11/site-packages/lightgbm/__init__.py", line 11, in <module>
+    from .basic import Booster, Dataset, Sequence, register_logger
+  File "/Users/kholmumin/WebstormProjects/forecast-usd/.venv/lib/python3.11/site-packages/lightgbm/basic.py", line 9, in <module>
+    from .libpath import _LIB  # isort: skip
+  File "/Users/kholmumin/WebstormProjects/forecast-usd/.venv/lib/python3.11/site-packages/lightgbm/libpath.py", line 49, in <module>
+    _LIB = ctypes.cdll.LoadLibrary(_find_lib_path()[0])
+           │      │    │           └ <function _find_lib_path at 0x1233268e0>
+           │      │    └ <function LibraryLoader.LoadLibrary at 0x109544a40>
+           │      └ <ctypes.LibraryLoader object at 0x109541a50>
+           └ <module 'ctypes' from '/Users/kholmumin/.pyenv/versions/3.11.7/lib/python3.11/ctypes/__init__.py'>
+  File "/Users/kholmumin/.pyenv/versions/3.11.7/lib/python3.11/ctypes/__init__.py", line 454, in LoadLibrary
+    return self._dlltype(name)
+           │    │        └ '/Users/kholmumin/WebstormProjects/forecast-usd/.venv/lib/python3.11/site-packages/lightgbm/lib/lib_lightgbm.dylib'
+           │    └ <class 'ctypes.CDLL'>
+           └ <ctypes.LibraryLoader object at 0x109541a50>
+  File "/Users/kholmumin/.pyenv/versions/3.11.7/lib/python3.11/ctypes/__init__.py", line 376, in __init__
+    self._handle = _dlopen(self._name, mode)
+    │    │         │       │    │      └ 4
+    │    │         │       │    └ '/Users/kholmumin/WebstormProjects/forecast-usd/.venv/lib/python3.11/site-packages/lightgbm/lib/lib_lightgbm.dylib'
+    │    │         │       └ <CDLL '/Users/kholmumin/WebstormProjects/forecast-usd/.venv/lib/python3.11/site-packages/lightgbm/lib/lib_lightgbm.dylib', ha...
+    │    │         └ <built-in function dlopen>
+    │    └ 0
+    └ <CDLL '/Users/kholmumin/WebstormProjects/forecast-usd/.venv/lib/python3.11/site-packages/lightgbm/lib/lib_lightgbm.dylib', ha...
+
+OSError: dlopen(/Users/kholmumin/WebstormProjects/forecast-usd/.venv/lib/python3.11/site-packages/lightgbm/lib/lib_lightgbm.dylib, 0x0006): Library not loaded: @rpath/libomp.dylib
+  Referenced from: <D44045CD-B874-3A27-9A61-F131D99AACE4> /Users/kholmumin/WebstormProjects/forecast-usd/.venv/lib/python3.11/site-packages/lightgbm/lib/lib_lightgbm.dylib
+  Reason: tried: '/opt/homebrew/opt/libomp/lib/libomp.dylib' (no such file), '/System/Volumes/Preboot/Cryptexes/OS/opt/homebrew/opt/libomp/lib/libomp.dylib' (no such file), '/opt/local/lib/libomp/libomp.dylib' (no such file), '/System/Volumes/Preboot/Cryptexes/OS/opt/local/lib/libomp/libomp.dylib' (no such file), '/opt/homebrew/opt/libomp/lib/libomp.dylib' (no such file), '/System/Volumes/Preboot/Cryptexes/OS/opt/homebrew/opt/libomp/lib/libomp.dylib' (no such file), '/opt/local/lib/libomp/libomp.dylib' (no such file), '/System/Volumes/Preboot/Cryptexes/OS/opt/local/lib/libomp/libomp.dylib' (no such file), '/Users/kholmumin/.pyenv/versions/3.11.7/lib/libomp.dylib' (no such file), '/System/Volumes/Preboot/Cryptexes/OS/Users/kholmumin/.pyenv/versions/3.11.7/lib/libomp.dylib' (no such file), '/Users/kholmumin/.pyenv/versions/3.11.7/lib/libomp.dylib' (no such file), '/System/Volumes/Preboot/Cryptexes/OS/Users/kholmumin/.pyenv/versions/3.11.7/lib/libomp.dylib' (no such file)
