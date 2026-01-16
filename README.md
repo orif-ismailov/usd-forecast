@@ -54,6 +54,67 @@ uvicorn src.api.main:app --reload --host 0.0.0.0 --port 8000
 
 Документация API: http://localhost:8000/docs
 
+## Docker (рекомендуется)
+
+Запуск всего проекта одной командой с автоматическим обновлением данных.
+
+### Быстрый старт с Docker
+
+```bash
+cd usd_uzs_forecast
+
+# Первый запуск (инициализация данных + обучение + API + планировщик)
+docker compose --profile init up -d
+
+# Обычный запуск (API + планировщик)
+docker compose up -d
+```
+
+После запуска:
+- API доступен на http://localhost:8000
+- Документация: http://localhost:8000/docs
+- Данные обновляются автоматически каждые 3 дня
+
+### Docker-сервисы
+
+| Сервис | Описание | Порт |
+|--------|----------|------|
+| `api` | FastAPI сервер | 8000 |
+| `scheduler` | Cron для автообновления (каждые 3 дня в 6:00 UTC) | - |
+| `init` | Инициализация данных (первый запуск) | - |
+| `update` | Ручное обновление данных | - |
+
+### Управление контейнерами
+
+```bash
+# Статус контейнеров
+docker compose ps
+
+# Логи API
+docker compose logs -f api
+
+# Логи планировщика
+docker compose logs -f scheduler
+
+# Ручное обновление данных
+docker compose --profile update up update
+
+# Остановка всех контейнеров
+docker compose down
+
+# Пересборка после изменений кода
+docker compose build --no-cache
+docker compose up -d
+```
+
+### Хранение данных
+
+Данные сохраняются на хост-машине через volumes:
+- `./data/` - сырые данные, фичи и модели
+- `./logs/` - логи приложения и планировщика
+
+При удалении контейнеров данные сохраняются.
+
 ## API Endpoints
 
 ### POST /predict
@@ -110,11 +171,19 @@ usd_uzs_forecast/
 ├── config.py                 # Конфигурация
 ├── requirements.txt          # Зависимости
 ├── run_pipeline.py           # Скрипт запуска пайплайна
+├── Dockerfile                # Docker образ
+├── docker-compose.yml        # Docker Compose конфигурация
 │
 ├── data/
 │   ├── raw/                  # Сырые данные
 │   ├── processed/            # Обработанные данные
 │   └── models/               # Сохранённые модели
+│
+├── logs/                     # Логи приложения
+│
+├── scripts/
+│   ├── update_data.py        # Скрипт обновления данных
+│   └── scheduler_entrypoint.sh # Entrypoint для планировщика
 │
 ├── src/
 │   ├── data_collection/      # Сбор данных
@@ -194,8 +263,14 @@ pytest tests/ -v
 - При изменении рыночных условий
 
 ```bash
+# Локально
 python run_pipeline.py --train-only
+
+# Docker
+docker compose --profile update up update
 ```
+
+При использовании Docker планировщик автоматически обновляет данные и переобучает модели каждые 3 дня.
 
 ## Лицензия
 

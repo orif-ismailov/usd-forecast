@@ -373,9 +373,13 @@ async def get_rate_history(
 # Error handlers
 @app.exception_handler(HTTPException)
 async def http_exception_handler(request, exc):
-    return ErrorResponse(
-        error=exc.detail,
-        detail=str(exc.status_code),
+    from fastapi.responses import JSONResponse
+    return JSONResponse(
+        status_code=exc.status_code,
+        content={
+            "error": exc.detail,
+            "status_code": exc.status_code,
+        }
     )
 
 

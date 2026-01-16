@@ -169,10 +169,16 @@ class DataStatusResponse(BaseModel):
     missing_values: Dict[str, int]
 
 
+class FeatureImportanceItem(BaseModel):
+    """Элемент важности фичи."""
+    feature: str
+    importance: float
+
+
 class FeatureImportanceResponse(BaseModel):
     """Важность фичей."""
     horizon: str
-    features: List[Dict[str, float]]
+    features: List[FeatureImportanceItem]
 
 
 if __name__ == "__main__":

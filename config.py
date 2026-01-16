@@ -1,6 +1,7 @@
 """
 Конфигурация проекта прогнозирования USD/UZS.
 """
+import os
 from pathlib import Path
 from datetime import date
 
@@ -23,9 +24,9 @@ DIRECTION_THRESHOLD = 0.003  # 0.3%
 TRAIN_TEST_SPLIT_DATE = date(2024, 6, 1)  # всё до этой даты - train
 RANDOM_STATE = 42
 
-# API
-API_HOST = "0.0.0.0"
-API_PORT = 8000
+# API (можно переопределить через ENV)
+API_HOST = os.getenv("API_HOST", "0.0.0.0")
+API_PORT = int(os.getenv("API_PORT", "8000"))
 
 # Data sources
 CBU_API_URL = "https://cbu.uz/ru/arkhiv-kursov-valyut/json/USD/"

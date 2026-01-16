@@ -216,7 +216,7 @@ class ModelTrainer:
         """Сохранить результаты обучения."""
         results_path = self.output_dir / "training_results.json"
 
-        # Преобразуем numpy типы в Python типы
+        # Преобразуем numpy типы и tuple ключи в Python типы
         def convert(obj):
             if isinstance(obj, np.floating):
                 return float(obj)
@@ -225,7 +225,11 @@ class ModelTrainer:
             elif isinstance(obj, np.ndarray):
                 return obj.tolist()
             elif isinstance(obj, dict):
-                return {k: convert(v) for k, v in obj.items()}
+                # Конвертируем tuple ключи в строки
+                return {
+                    (str(k) if isinstance(k, tuple) else k): convert(v)
+                    for k, v in obj.items()
+                }
             elif isinstance(obj, list):
                 return [convert(i) for i in obj]
             return obj
